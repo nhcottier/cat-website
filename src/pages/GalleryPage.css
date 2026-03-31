@@ -1,0 +1,256 @@
+/* =========================================
+   Gallery page — warm gradient background
+   ========================================= */
+
+.gallery-page {
+  background: linear-gradient(
+    160deg,
+    var(--cream)      0%,
+    var(--orange-pale) 40%,
+    var(--gold-pale)  70%,
+    var(--cream)      100%
+  );
+  /* Ensure gradient covers full viewport height */
+  background-attachment: fixed;
+}
+
+/* =========================================
+   Header
+   ========================================= */
+
+.gallery-page__header {
+  margin-bottom: var(--space-10);
+}
+
+/* =========================================
+   Grid
+   ========================================= */
+
+.gallery-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+/* =========================================
+   Breed filter bar
+   ========================================= */
+
+.gallery-page__filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.gallery-page__filter-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  white-space: nowrap;
+}
+
+/* Wrapper provides the custom chevron arrow via ::after */
+.gallery-page__select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.gallery-page__select-wrapper::after {
+  content: '';
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 6px;
+  /* Chevron drawn with a CSS clip-path triangle */
+  background-color: var(--text-mid);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+
+.gallery-page__select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-10) var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  min-width: 200px;
+}
+
+.gallery-page__select:hover {
+  border-color: var(--orange-light);
+}
+
+.gallery-page__select:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-pale);
+}
+
+.gallery-page__select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Highlight when a breed is actively selected */
+.gallery-page__select--active {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+  color: var(--brown);
+}
+
+.gallery-page__select--active:hover {
+  border-color: var(--gold-light);
+}
+
+.gallery-page__select--active:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.20);
+}
+
+/* Clear button — shown only when a breed is selected */
+.gallery-page__filter-clear {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--terracotta);
+  background: none;
+  border: 1.5px solid var(--terracotta);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.gallery-page__filter-clear:hover {
+  background: var(--terracotta);
+  color: var(--white);
+}
+
+/* =========================================
+   Skeleton grid — same columns as real grid
+   ========================================= */
+
+.gallery-page__skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+  margin-bottom: var(--space-10);
+}
+
+/* Full card-shaped skeleton with image area + content area */
+.gallery-page__skeleton-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Image portion of the skeleton — 4:3 to match real card */
+.gallery-page__skeleton-image {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    90deg,
+    var(--cream-dark) 25%,
+    var(--cream-mid)  50%,
+    var(--cream-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: galleryShimmer 1.4s ease-in-out infinite;
+}
+
+/* Content area below the image */
+.gallery-page__skeleton-body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Generic skeleton text line */
+.gallery-page__skeleton-line {
+  height: 14px;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(
+    90deg,
+    var(--cream-dark) 25%,
+    var(--cream-mid)  50%,
+    var(--cream-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: galleryShimmer 1.4s ease-in-out infinite;
+  /* Slight delay so lines shimmer at a slightly different phase */
+  animation-delay: 0.1s;
+}
+
+.gallery-page__skeleton-line--wide {
+  width: 70%;
+}
+
+.gallery-page__skeleton-line--narrow {
+  width: 45%;
+}
+
+@keyframes galleryShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* =========================================
+   Card wrapper — stagger animation hook
+   ========================================= */
+
+.gallery-page__card-wrapper {
+  /* animation applied via .fade-in class + inline delay */
+}
+
+/* =========================================
+   Load more section
+   ========================================= */
+
+.gallery-page__load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8) 0;
+}
+
+.gallery-page__load-btn {
+  min-width: 200px;
+  justify-content: center;
+}
+
+.gallery-page__count {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+
+@media (max-width: 600px) {
+  .gallery-page__grid,
+  .gallery-page__skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}

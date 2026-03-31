@@ -1,0 +1,170 @@
+/* ===== Timeline item wrapper ===== */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 0 var(--space-6);
+  align-items: start;
+  position: relative;
+  margin-bottom: var(--space-12);
+
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.5s ease var(--delay, 0s), transform 0.5s ease var(--delay, 0s);
+}
+
+.timeline-item--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Year badge on the center line */
+.timeline-item__year-badge {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  background: var(--terracotta);
+  color: var(--white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  z-index: 2;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Left items: card on left, empty on right */
+.timeline-item--left .timeline-item__card {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+.timeline-item--left::after {
+  /* The center line dot */
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Right items: empty on left, card on right */
+.timeline-item--right .timeline-item__card {
+  grid-column: 3;
+  grid-row: 1;
+  text-align: left;
+}
+
+/* ===== Card styles ===== */
+.timeline-item__card {
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+}
+
+.timeline-item__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* For right-aligned cards, reverse the flex order */
+.timeline-item--left .timeline-item__header {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.timeline-item__emoji {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.timeline-item__era {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-1);
+}
+
+.timeline-item__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.timeline-item__description {
+  color: var(--text-mid);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  margin-bottom: var(--space-4);
+}
+
+.timeline-item__funfact {
+  background: var(--gold-pale);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Right-align for left cards */
+.timeline-item--left .timeline-item__funfact {
+  border-left: none;
+  border-right: 3px solid var(--gold);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.timeline-item__funfact-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-1);
+}
+
+.timeline-item__funfact p {
+  font-size: 0.875rem;
+  color: var(--text-mid);
+  font-style: italic;
+  line-height: 1.65;
+}
+
+/* ===== Mobile — single column ===== */
+@media (max-width: 768px) {
+  .timeline-item {
+    grid-template-columns: 24px 1fr;
+    gap: 0 var(--space-4);
+  }
+
+  .timeline-item__year-badge {
+    position: static;
+    transform: none;
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    grid-column: 1 / -1;
+  }
+
+  .timeline-item--left .timeline-item__card,
+  .timeline-item--right .timeline-item__card {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .timeline-item--left .timeline-item__header {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .timeline-item--left .timeline-item__funfact {
+    border-left: 3px solid var(--gold);
+    border-right: none;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+}

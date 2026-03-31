@@ -1,0 +1,213 @@
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  /* Elevate hover above base .card:hover for a stronger lift */
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.cat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =========================================
+   Image area
+   ========================================= */
+
+.cat-card__image-wrapper {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+/* Shimmer skeleton — shown while the actual image loads */
+.cat-card__skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--cream-dark) 25%,
+    var(--cream-mid)  50%,
+    var(--cream-dark) 75%
+  );
+  background-size: 200% 100%;
+  animation: catCardShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes catCardShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.cat-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--transition-base), transform var(--transition-slow);
+  /* Sit above the skeleton */
+  position: relative;
+  z-index: 1;
+}
+
+.cat-card__image--loaded {
+  opacity: 1;
+}
+
+/* Image zooms slightly on card hover */
+.cat-card:hover .cat-card__image--loaded {
+  transform: scale(1.07);
+}
+
+/* =========================================
+   Hover overlay
+   ========================================= */
+
+.cat-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* Gradient darkens from transparent at top to semi-opaque at bottom */
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(44, 24, 16, 0.60) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-4);
+  /* Hidden by default; revealed on hover */
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.cat-card:hover .cat-card__overlay {
+  opacity: 1;
+}
+
+/* Buttons inside the overlay slide up into view on hover */
+.cat-card__overlay-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  transform: translateY(8px);
+  transition: transform var(--transition-base);
+}
+
+.cat-card:hover .cat-card__overlay-actions {
+  transform: translateY(0);
+}
+
+/* =========================================
+   Name button (inherits .btn .btn-orange)
+   ========================================= */
+
+.cat-card__name-btn {
+  flex: 1;
+  justify-content: center;
+  min-height: 40px;
+  /* Slight backdrop blur for legibility on busy images */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* =========================================
+   Heart / favourite button
+   ========================================= */
+
+.cat-card__fav-btn {
+  font-size: 1.375rem;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+  flex-shrink: 0;
+  background: var(--glass-white);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cat-card__fav-btn:hover {
+  background: var(--orange-pale);
+  transform: scale(1.15);
+}
+
+.cat-card__fav-btn--active {
+  background: var(--orange-pale);
+}
+
+.cat-card__fav-btn--active:hover {
+  background: var(--cream-dark);
+}
+
+/* =========================================
+   Breed tag — shown when breed filter is active
+   ========================================= */
+
+.cat-card__breed-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin: var(--space-3) var(--space-4) 0;
+  padding: var(--space-1) var(--space-3);
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-light);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brown);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+/* =========================================
+   AI name result (below image)
+   ========================================= */
+
+.cat-card__name-result {
+  padding: var(--space-4) var(--space-4) 0;
+  animation: fadeInUp 0.35s ease both;
+}
+
+.cat-card__ai-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: var(--space-1);
+}
+
+.cat-card__ai-personality {
+  font-size: 0.875rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* =========================================
+   Error
+   ========================================= */
+
+.cat-card__error {
+  padding: var(--space-3) var(--space-4) 0;
+  font-size: 0.8125rem;
+  color: var(--terracotta);
+}
+
+/* =========================================
+   Saved date (Favourites page)
+   ========================================= */
+
+.cat-card__saved-date {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  text-align: center;
+  margin-top: auto;
+}

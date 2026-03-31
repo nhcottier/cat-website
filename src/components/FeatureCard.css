@@ -1,0 +1,123 @@
+/* =========================================
+   Feature Card
+   ========================================= */
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  position: relative;
+  text-decoration: none;
+  overflow: hidden;
+
+  /* Gradient top border via dual background-clip trick */
+  border: 1px solid var(--border);
+  border-top: 3px solid transparent;
+  background-image:
+    linear-gradient(var(--white), var(--white)),
+    linear-gradient(90deg, var(--accent, var(--terracotta)), transparent 70%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+
+  /* Entrance animation — starts hidden */
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.45s ease var(--card-delay, 0s),
+    transform 0.45s ease var(--card-delay, 0s),
+    box-shadow var(--transition-base),
+    background-color var(--transition-base);
+}
+
+/* Visible state toggled by IntersectionObserver */
+.feature-card--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Override base .card hover — accent-tinted shadow */
+.feature-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow:
+    0 8px 32px rgba(44, 24, 16, 0.10),
+    0 4px 12px color-mix(in srgb, var(--accent, var(--terracotta)) 20%, transparent) !important;
+}
+
+/* Subtle accent colour wash on hover */
+.feature-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent, var(--terracotta)) 6%, transparent) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.feature-card:hover::after {
+  opacity: 1;
+}
+
+/* Icon container — rounded square */
+.feature-card__icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent, var(--terracotta)) 12%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+  flex-shrink: 0;
+}
+
+.feature-card__icon {
+  font-size: 1.625rem;
+  line-height: 1;
+}
+
+.feature-card__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: var(--space-3);
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card__description {
+  color: var(--text-mid);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: var(--space-5);
+  position: relative;
+  z-index: 1;
+}
+
+/* Arrow pill */
+.feature-card__arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent, var(--terracotta));
+  background: color-mix(in srgb, var(--accent, var(--terracotta)) 10%, transparent);
+  border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-3);
+  align-self: flex-start;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+  z-index: 1;
+}
+
+.feature-card:hover .feature-card__arrow {
+  background: color-mix(in srgb, var(--accent, var(--terracotta)) 18%, transparent);
+  transform: translateX(4px);
+}

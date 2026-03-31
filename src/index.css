@@ -1,0 +1,342 @@
+/* =========================================
+   Cat Lab — Design System
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Colours */
+  --cream:          #FDF6EC;
+  --cream-dark:     #F5E6CC;
+  --cream-mid:      #FAF0E0;
+  --orange:         #E8834A;
+  --orange-light:   #F5A876;
+  --orange-pale:    #FDE8D8;
+  --terracotta:     #C4623A;
+  --terracotta-dark:#A04B2A;
+  --gold:           #D4A017;
+  --gold-light:     #F0C843;
+  --gold-pale:      #FDF3D0;
+  --brown:          #6B3A2A;
+  --text-dark:      #2C1810;
+  --text-mid:       #5C3D2E;
+  --text-light:     #8B6355;
+  --text-muted:     #B09080;
+  --white:          #FFFFFF;
+  --glass-white:    rgba(255, 255, 255, 0.65);
+  --border:         #EDD9C4;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 4px rgba(44, 24, 16, 0.06);
+  --shadow-sm:  0 2px 8px rgba(44, 24, 16, 0.08);
+  --shadow-md:  0 4px 20px rgba(44, 24, 16, 0.12);
+  --shadow-lg:  0 8px 40px rgba(44, 24, 16, 0.16);
+
+  /* Radii */
+  --radius-xs:  4px;
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Nav height (used for offset) */
+  --nav-height: 68px;
+}
+
+/* =========================================
+   Reset & Base
+   ========================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* =========================================
+   Typography helpers
+   ========================================= */
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* =========================================
+   Layout helpers
+   ========================================= */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+/* =========================================
+   Button components
+   ========================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px) !important;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(196, 98, 58, 0.35);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(196, 98, 58, 0.45);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--terracotta);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--cream-dark);
+  border-color: var(--orange-light);
+  transform: translateY(-2px);
+}
+
+.btn-orange {
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.875rem;
+  padding: var(--space-2) var(--space-4);
+  box-shadow: 0 2px 8px rgba(232, 131, 74, 0.3);
+}
+
+.btn-orange:hover {
+  background: var(--terracotta);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(232, 131, 74, 0.4);
+}
+
+.btn-orange:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   Card base
+   ========================================= */
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================
+   Fade-in animation (used by timeline & gallery)
+   ========================================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.45s ease both;
+}
+
+/* =========================================
+   Page wrapper
+   ========================================= */
+
+.page {
+  padding-top: calc(var(--nav-height) + var(--space-10));
+  padding-bottom: var(--space-20);
+  min-height: 100vh;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--text-dark);
+  margin-bottom: var(--space-3);
+}
+
+.page-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-mid);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   Loading spinner
+   ========================================= */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255,255,255,0.35);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+.spinner--dark {
+  border-color: rgba(196, 98, 58, 0.2);
+  border-top-color: var(--terracotta);
+}
+
+/* =========================================
+   Empty state
+   ========================================= */
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-20) var(--space-6);
+}
+
+.empty-state__icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-4);
+}
+
+.empty-state__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: var(--space-3);
+}
+
+.empty-state__text {
+  color: var(--text-mid);
+  margin-bottom: var(--space-6);
+  font-size: 1.0625rem;
+}
+
+/* =========================================
+   API notice banner
+   ========================================= */
+
+.api-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-light);
+  color: var(--brown);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
